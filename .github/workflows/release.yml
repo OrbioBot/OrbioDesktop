@@ -45,6 +45,15 @@ jobs:
             echo "Release tag $tag does not match Cargo.toml version $cargo_version" >&2
             exit 1
           fi
+          if ! grep -q "<string>$tag</string>" crates/orbiobot-desktop/assets/Info.plist; then
+            echo "Info.plist version does not match $tag" >&2
+            exit 1
+          fi
+          rc_version="${tag//./,},0"
+          if ! grep -q "FILEVERSION $rc_version" crates/orbiobot-desktop/assets/icon.rc; then
+            echo "icon.rc FILEVERSION does not match $tag" >&2
+            exit 1
+          fi
 
       - name: Install stable Rust toolchain
         uses: dtolnay/rust-toolchain@stable
