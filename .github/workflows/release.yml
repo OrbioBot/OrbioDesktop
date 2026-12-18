@@ -1,0 +1,117 @@
+name: Build and release orbiobot-desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: orbiobot-desktop-linux-x86_64
+            binary_name: orbiobot-desktop
+          - os: windows-latest
+            artifact_name: orbiobot-desktop-windows-x86_64
+            binary_name: orbiobot-desktop.exe
+          # macos-latest is arm64. Intel Macs can run the arm64 build under
+          # Rosetta 2. Add a macos-13 x86_64 row if GitHub restores those
+          # runners or if an Intel bundle becomes necessary.
+          - os: macos-latest
+            artifact_name: orbiobot-desktop-macos-aarch64
+            binary_name: orbiobot-desktop
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify tag matches Cargo workspace version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          cargo_version=$(grep -A3 '^\[workspace.package\]' Cargo.toml | grep '^version' | cut -d'"' -f2)
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$cargo_version" != "$tag" ]; then
+            echo "Release tag $tag does not match Cargo.toml version $cargo_version" >&2
+            exit 1
+          fi
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry/build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config \
+            libgtk-3-dev libayatana-appindicator3-dev \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libwayland-dev \
+            libfreetype6-dev libfontconfig1-dev
+
+      - name: Build (release)
+        shell: bash
+        run: cargo build --release --locked -p orbiobot-desktop
+
+      - name: Assemble .app bundle (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          BUNDLE="Orbiobot Desktop.app"
+          rm -rf "$BUNDLE"
+          mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
+          cp "target/release/${{ matrix.binary_name }}" "$BUNDLE/Contents/MacOS/${{ matrix.binary_name }}"
+          cp crates/orbiobot-desktop/assets/Info.plist "$BUNDLE/Contents/Info.plist"
+          cp crates/orbiobot-desktop/assets/icon.icns "$BUNDLE/Contents/Resources/icon.icns"
+          codesign --force --deep --sign - "$BUNDLE"
+
+      - name: Stage bundle
+        shell: bash
+        run: |
+          mkdir -p bundle
+          if [[ "${{ runner.os }}" == "macOS" ]]; then
+            cp -R "Orbiobot Desktop.app" bundle/
+          else
+            cp "target/release/${{ matrix.binary_name }}" bundle/
+          fi
+          cp README.md bundle/
+          cp LICENSE bundle/
+
+      - name: Zip bundle (Linux/macOS)
+        if: startsWith(github.ref, 'refs/tags/') && runner.os != 'Windows'
+        shell: bash
+        run: |
+          cd bundle
+          zip -r "../${{ matrix.artifact_name }}.zip" .
+
+      - name: Zip bundle (Windows)
+        if: startsWith(github.ref, 'refs/tags/') && runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path bundle/* -DestinationPath "${{ matrix.artifact_name }}.zip"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: bundle/
+
+      - name: Upload to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact_name }}.zip

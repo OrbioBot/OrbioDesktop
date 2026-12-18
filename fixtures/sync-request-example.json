@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "snapshot_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+  "platform": "fansly",
+  "observed_at": 1766000000,
+  "creator": {
+    "platform_user_id": "1001",
+    "username": "fixture_creator",
+    "display_name": "Fixture Creator",
+    "avatar_url": "https://example.com/fansly-avatar.jpg"
+  },
+  "capabilities": {
+    "followers": true,
+    "subscribers": true,
+    "tiers": true
+  },
+  "follows": ["2001", "2002"],
+  "subscriptions": [
+    {
+      "fan_platform_id": "2001",
+      "status": "active",
+      "ends_at": 1769000000,
+      "platform_tier_id": "tier-vip"
+    }
+  ],
+  "tiers": [
+    {
+      "platform_tier_id": "tier-vip",
+      "name": "VIP",
+      "price_cents": 1500,
+      "is_active": true
+    }
+  ]
+}

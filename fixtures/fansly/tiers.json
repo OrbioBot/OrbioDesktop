@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "response": [
+    {
+      "subscriptionTiers": [
+        {
+          "id": "tier-basic",
+          "name": "Basic",
+          "price": 500,
+          "isActive": true
+        },
+        {
+          "id": "tier-vip",
+          "name": "VIP",
+          "price": 1500
+        },
+        {
+          "id": "",
+          "name": "Broken tier",
+          "price": 100,
+          "isActive": true
+        }
+      ]
+    }
+  ]
+}

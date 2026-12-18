@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OrbioBot/OrbioDesktop/contracts/desktop-sync-v1.json",
+  "title": "Orbiobot Desktop Sync Request",
+  "description": "One signed snapshot of a creator's fans from the desktop app.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "snapshot_id",
+    "platform",
+    "observed_at",
+    "creator",
+    "capabilities",
+    "follows",
+    "subscriptions",
+    "tiers"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "platform": {
+      "enum": ["fansly", "onlyfans"]
+    },
+    "observed_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform_user_id", "username"],
+      "properties": {
+        "platform_user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "avatar_url": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["followers", "subscribers", "tiers"],
+      "properties": {
+        "followers": {
+          "type": "boolean"
+        },
+        "subscribers": {
+          "type": "boolean"
+        },
+        "tiers": {
+          "type": "boolean"
+        }
+      }
+    },
+    "follows": {
+      "type": "array",
+      "maxItems": 100000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "subscriptions": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fan_platform_id", "status", "ends_at"],
+        "properties": {
+          "fan_platform_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "enum": ["active", "lapsed", "expired"]
+          },
+          "ends_at": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "platform_tier_id": {
+            "type": "string",
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "tiers": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform_tier_id", "name", "price_cents", "is_active"],
+        "properties": {
+          "platform_tier_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "price_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "is_active": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "response": [
+    {
+      "id": "1001",
+      "username": "fixture_creator",
+      "displayName": "Fixture Creator",
+      "about": "Synthetic fixture for parser tests.",
+      "avatar": {
+        "locations": [
+          {
+            "location": "https://example.com/fansly-avatar.jpg"
+          }
+        ]
+      }
+    }
+  ]
+}

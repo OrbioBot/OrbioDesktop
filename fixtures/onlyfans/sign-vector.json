@@ -1,0 +1,7 @@
+{
+  "path": "/api2/v2/users/me",
+  "auth_id": "123456",
+  "timestamp": 1766000000,
+  "sign": "56991:fd3da5978681760bc8f2923cfa9a4b4319100a3a:981:69ca4cce",
+  "time": "1766000000"
+}

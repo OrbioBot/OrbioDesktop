@@ -1,0 +1,45 @@
+{
+  "account": {
+    "platform": "fansly",
+    "platform_user_id": "1001",
+    "username": "fixture_creator",
+    "display_name": "Fixture Creator",
+    "avatar_url": "https://example.com/fansly-avatar.jpg",
+    "live_only": false
+  },
+  "follows": ["2001", "2002"],
+  "subscriptions": [
+    {
+      "fan_platform_id": "2001",
+      "status": "active",
+      "ends_at": 1769000000,
+      "platform_tier_id": "tier-vip"
+    },
+    {
+      "fan_platform_id": "2002",
+      "status": "lapsed",
+      "ends_at": 1768000000,
+      "platform_tier_id": "tier-basic"
+    },
+    {
+      "fan_platform_id": "2003",
+      "status": "expired",
+      "ends_at": 1767000000,
+      "platform_tier_id": "tier-vip"
+    }
+  ],
+  "tiers": [
+    {
+      "platform_tier_id": "tier-basic",
+      "name": "Basic",
+      "price_cents": 500,
+      "is_active": true
+    },
+    {
+      "platform_tier_id": "tier-vip",
+      "name": "VIP",
+      "price_cents": 1500,
+      "is_active": true
+    }
+  ]
+}

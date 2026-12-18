@@ -1,0 +1,9 @@
+/target
+*.log
+.env
+.DS_Store
+dist/
+*.dmg
+*.AppImage
+*.msi
+*.exe

@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "response": {
+    "subscriptions": [
+      {
+        "subscriberId": "2001",
+        "subscriptionTierId": "tier-vip",
+        "endsAt": 1769000000000,
+        "status": 3
+      },
+      {
+        "subscriberId": "2002",
+        "subscriptionTierId": "tier-basic",
+        "endsAt": 1768000000,
+        "status": 4
+      },
+      {
+        "subscriberId": "2003",
+        "subscriptionTierId": "tier-vip",
+        "endsAt": 1767000000,
+        "status": 2
+      },
+      {
+        "subscriberId": "2001",
+        "subscriptionTierId": "tier-vip",
+        "endsAt": 1769000000000,
+        "status": 3
+      },
+      {
+        "subscriberId": "",
+        "subscriptionTierId": "tier-vip",
+        "endsAt": 1767000000,
+        "status": 3
+      }
+    ]
+  }
+}

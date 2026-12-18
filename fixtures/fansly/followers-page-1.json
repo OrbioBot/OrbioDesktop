@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "response": [
+    { "followerId": "2001" },
+    { "followerId": "2002" },
+    { "followerId": "2001" },
+    { "followerId": "" }
+  ]
+}

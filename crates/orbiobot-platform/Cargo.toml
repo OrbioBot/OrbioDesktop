@@ -1,0 +1,23 @@
+[package]
+name = "orbiobot-platform"
+description = "Fansly and OnlyFans clients, signing and sync types for Orbiobot Desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha1.workspace = true
+hex.workspace = true
+time.workspace = true
+ureq = { version = "3.4", features = ["json"] }
+url = "2.5"
+rand = "0.8"
+regex = "1"
+
+[dev-dependencies]
+sha2 = "0.10"

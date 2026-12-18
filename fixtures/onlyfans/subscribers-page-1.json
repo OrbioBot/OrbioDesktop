@@ -1,0 +1,49 @@
+{
+  "list": [
+    {
+      "id": 4001,
+      "username": "fan_one",
+      "name": "Fan One",
+      "subscribedOn": true,
+      "subscribedOnData": {
+        "price": 9.99,
+        "expiredAt": "2027-01-15T12:00:00Z",
+        "subscribes": [
+          {
+            "subscriberId": 4001,
+            "userId": 3001,
+            "price": 9.99
+          }
+        ]
+      },
+      "subscribedByData": null
+    },
+    {
+      "id": 4002,
+      "username": "fan_two",
+      "name": "Fan Two",
+      "subscribedOn": true,
+      "subscribedOnData": {
+        "price": 0,
+        "expiredAt": "",
+        "subscribes": [
+          {
+            "subscriberId": 4002,
+            "userId": 3001,
+            "price": 0
+          }
+        ]
+      },
+      "subscribedByData": null
+    },
+    {
+      "id": 4003,
+      "username": "fan_three",
+      "name": "Fan Three",
+      "subscribedOn": false,
+      "subscribedOnData": null,
+      "subscribedByData": null
+    }
+  ],
+  "hasMore": true
+}

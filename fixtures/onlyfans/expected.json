@@ -1,0 +1,26 @@
+{
+  "account": {
+    "platform": "onlyfans",
+    "platform_user_id": "3001",
+    "username": "fixture_of_creator",
+    "display_name": "Fixture OF Creator",
+    "avatar_url": "https://example.com/onlyfans-avatar.jpg",
+    "live_only": false
+  },
+  "follows": ["4001", "4002", "4004"],
+  "subscriptions": [
+    {
+      "fan_platform_id": "4001",
+      "status": "active",
+      "ends_at": 1800014400,
+      "platform_tier_id": "paid"
+    },
+    {
+      "fan_platform_id": "4004",
+      "status": "active",
+      "ends_at": 1798761599,
+      "platform_tier_id": "paid"
+    }
+  ],
+  "tiers": []
+}

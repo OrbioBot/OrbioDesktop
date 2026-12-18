@@ -1,0 +1,23 @@
+{
+  "list": [
+    {
+      "id": 4004,
+      "username": "fan_four",
+      "name": "Fan Four",
+      "subscribedOn": true,
+      "subscribedOnData": {
+        "price": 4.99,
+        "expiredAt": "2026-12-31T23:59:59Z",
+        "subscribes": [
+          {
+            "subscriberId": 4004,
+            "userId": 3001,
+            "price": 4.99
+          }
+        ]
+      },
+      "subscribedByData": null
+    }
+  ],
+  "hasMore": false
+}
